@@ -34,7 +34,7 @@ window.__bootLang = (function () {
 })();
 requestAnimationFrame(function () { var m = document.getElementById('loadmsg'); if (m && !window.__t) m.textContent = window.__bootLang === 'en' ? 'Loading… 0/2' : 'Yükleniyor… 0/2'; });
 window.addEventListener('error', function (e) { window.__errors.push(String(e.message || e) + (e.filename ? ' @' + e.filename.split('/').pop() + ':' + e.lineno : '')); });
-window.__bootFail = function () { var m = document.getElementById('loadmsg'); if (m) { m.className = 'err'; var h = document.getElementById('tHow'); if (h && h.parentNode) h.parentNode.insertBefore(m, h); var pb = document.getElementById('bPlay'); if (pb && !pb.textContent) pb.textContent = window.__bootLang === 'en' ? 'Play' : 'Oyna'; } if (m) m.textContent = window.__t ? window.__t('loadfail') : (window.__bootLang === 'en' ? 'Could not load Three.js. Check your connection and reload the page.' : 'Three.js yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.');  if (!window.__t) { ['bPlay','bCont','bDaily','bSet','bLangT','bNews','bRuns','tHow'].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.setProperty('display', 'none', 'important'); }); if (m && !m.querySelector('button')) { var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'btn'; rb.style.cssText = 'display:block;margin:10px auto 0'; rb.textContent = window.__bootLang === 'en' ? 'Retry' : 'Yeniden dene'; rb.onclick = function () { location.reload(); }; m.appendChild(rb); } } };
+window.__bootFail = function () { var m = document.getElementById('loadmsg'); if (m) { m.className = 'err'; var h = document.getElementById('tHow'); if (h && h.parentNode) h.parentNode.insertBefore(m, h); var pb = document.getElementById('bPlay'); if (pb && !pb.textContent) pb.textContent = window.__bootLang === 'en' ? 'Play' : 'Oyna'; } if (m) m.textContent = window.__t ? window.__t('loadfail') : (window.__bootLang === 'en' ? 'Could not load Three.js. Check your connection and reload the page.' : 'Three.js yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.');  if (!window.__t) { ['bPlay','bCont','bDaily','bSet','bLangT','bNews','bRuns','bBook','tHow'].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.setProperty('display', 'none', 'important'); }); if (m && !m.querySelector('button')) { var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'btn'; rb.style.cssText = 'display:block;margin:10px auto 0'; rb.textContent = window.__bootLang === 'en' ? 'Retry' : 'Yeniden dene'; rb.onclick = function () { location.reload(); }; m.appendChild(rb); } } };
 window.__bootTimer = setTimeout(window.__bootFail, 12000);
 window.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'SCRIPT' && t.type === 'module' && !window.__t) { clearTimeout(window.__bootTimer); window.__bootFail(); } }, true);
 window.addEventListener('unhandledrejection', function (e) { window.__errors.push('promise: ' + String(e.reason && e.reason.message || e.reason)); });
@@ -279,7 +279,7 @@ svg.arrow { width: 12px; height: 12px; }
    ============================================================================================= */
 #toasts {
   position: fixed; top: calc(var(--hudH) + 16px); left: 50%; transform: translateX(-50%);
-  z-index: 30; display: flex; flex-direction: column; gap: 6px; align-items: center;
+  z-index: 60; display: flex; flex-direction: column; gap: 6px; align-items: center;
   pointer-events: none; width: min(480px, calc(100% - 24px));
 }
 .toast.glass {
@@ -1001,7 +1001,7 @@ img.pi3 { display: inline-block; width: 26px; height: 22px; object-fit: contain;
     </div>
     <div id="loadmsg"></div>
     <div class="best" id="tBest"></div>
-    <div class="meta"><button class="lnk" id="bNews" type="button"></button><button class="lnk" id="bRuns" type="button"></button><a class="lnk" id="bOther" target="_blank" rel="noopener" href="https://furkiozknn.github.io/"></a></div>
+    <div class="meta"><button class="lnk" id="bNews" type="button"></button><button class="lnk" id="bRuns" type="button"></button><button class="lnk" id="bBook" type="button"></button><a class="lnk" id="bOther" target="_blank" rel="noopener" href="https://furkiozknn.github.io/"></a></div>
   </div>
 </div>
 <div id="infoM" class="screen dim hidden" style="z-index:52"><div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="inTitle"><h1 id="inTitle"></h1><div id="inBody"></div><div class="menu"><button class="btn primary" id="inClose" type="button"></button></div></div></div>
@@ -1919,7 +1919,7 @@ const store = {
   set(k, v) { if (isQuiet()) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
   del(k) { if (isQuiet()) return; try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } },
 };
-const KEY = { settings: 'arena.simitfirini.settings', save: 'arena.simitfirini.save', best: 'arena.simitfirini.best', daily: 'arena.simitfirini.daily', tutDone: 'arena.simitfirini.tutDone', runs: 'arena.simitfirini.runs' };
+const KEY = { settings: 'arena.simitfirini.settings', save: 'arena.simitfirini.save', best: 'arena.simitfirini.best', daily: 'arena.simitfirini.daily', tutDone: 'arena.simitfirini.tutDone', runs: 'arena.simitfirini.runs', career: 'arena.simitfirini.career' };
 const coarse = (() => { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
 // reduced motion: the OS setting, or the arena-kit accessibility panel when it is present (it starts from the OS setting)
 let RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
@@ -4273,10 +4273,20 @@ addTX({
   daily_res: ['Günün Meydan Okuması {0}: seri {1} gün · en iyi {2}', 'Daily challenge {0}: streak {1} · best {2}'], daily_old: ['Bu meydan okuma {0} gününündü; seri bugüne sayılmadı.', 'This challenge was for {0}; the streak was not counted for today.'],
   ver_label: ['v{0} · {1}', 'v{0} · {1}'], ver_date: ['Aralık 2026', 'December 2026'], news_btn: ['Yenilikler', "What's new"], news_title: ['Yenilikler', "What's new"],
   news_ver: ['Sürüm {0} · {1}', 'Version {0} · {1}'],
-  news_1: ['Telefonda Gün Planı: Tedarik ve Sokak sekmeleri dar ekranda kart görünümüne geçer; chibi çalışanlara dokunmak kolaylaştırıldı.', 'Mobile Day Plan: Supply and Street tabs switch to cards on narrow screens; tapping chibi workers is more reliable.'],
-  news_2: ['Erişilebilirlik ve arayüz: yazı boyutu ayarı artık oyun arayüzünü ölçekler; yeniden başlama onayı kara tahta penceresinde açılır.', 'Accessibility and UI: the text-size setting now scales the game UI; restart confirmation uses a chalkboard dialog.'],
-  news_3: ['Ses ve performans: sokak uğultusu dengelendi, müzik kapalıyken zamanlayıcı durur, düşük kalitede ağır efektler kapanır ve grafik bağlamı kurtarma eklendi.', 'Audio and performance: balanced street ambience, stopped the music timer when muted, disabled heavy effects on Low quality, and added WebGL context recovery.'],
-  news_4: ['Kararlılık: kağıt panellerin metin kontrastı, gün sonu kaydından devam, atama vurguları ve portal uyumluluğu düzeltildi. Eski kayıtların korunur.', 'Stability: fixed paper panel contrast, resuming from day-end saves, worker target highlights, and portal compliance. Existing saves remain intact.'],
+  news_1: ['Fırın defteri: ana ekrandaki Defter bağlantısı toplam istatistiklerini ve altı rozetini gösterir.', 'Bakery ledger: the Ledger link on the title screen shows your lifetime totals and six badges.'],
+  news_2: ['Rekor gün: gün sonu özeti yeni rekor cirosunu ve yeni kazandığın rozetleri gösterir.', 'Record day: the end-of-day summary flags a new best revenue and any badge you just earned.'],
+  news_3: ['Titreşim: altın pişirme, yanık ve sözleşme sonuçlarında kısa titreşim (Erişilebilirlik ayarlarına uyar).', 'Haptics: short vibration on golden pulls, burnt trays and contract results (follows the Accessibility settings).'],
+  news_4: ['Oyun dengesi, puanlama ve eski kayıtlar değişmedi.', 'Game balance, scoring and your existing saves are unchanged.'],
+  book_btn: ['Defter', 'Ledger'], book_title: ['Fırın defteri', 'Bakery ledger'], bk_runs: ['Biten oyun', 'Finished games'], bk_wins: ['Zafer', 'Victories'], bk_days: ['Çalışılan gün', 'Days worked'],
+  bk_sold: ['Satılan parça', 'Pieces sold'], bk_gold: ['Altın pişirme', 'Golden pulls'], bk_contracts: ['Sözleşme', 'Contracts'],
+  bk_bestrev: ['Rekor gün cirosu: {0}', 'Best day revenue: {0}'], bk_none: ['Henüz kayıtlı gün yok. İlk gün bittiğinde defter dolmaya başlar.', 'No recorded day yet. The ledger starts filling after your first day.'], bk_ach: ['Rozetler', 'Badges'],
+  ach_gold1: ['İlk altın', 'First gold'], ach_gold1_d: ['Bir altın pişirme yap.', 'Make one golden pull.'],
+  ach_gold25: ['Altın eller', 'Golden hands'], ach_gold25_d: ['Toplam 25 altın pişirme yap.', 'Make 25 golden pulls in total.'],
+  ach_sold1000: ['Mahalle simitçisi', 'Neighbourhood baker'], ach_sold1000_d: ['Toplam 1.000 parça sat.', 'Sell 1,000 pieces in total.'],
+  ach_contract5: ['Sözünün eri', 'As good as your word'], ach_contract5_d: ['Toplam 5 sözleşmeyi teslim et.', 'Deliver 5 contracts in total.'],
+  ach_clean: ['Tertemiz gün', 'Spotless day'], ach_clean_d: ['Yanık ve kaçan müşteri olmadan en az 30 parça sat.', 'Sell at least 30 pieces with nothing burnt and no lost buyers.'],
+  ach_win: ['Fırın ayakta', 'Bakery stands'], ach_win_d: ['Bir oyunu zaferle bitir.', 'Finish a game with a victory.'],
+  ach_got: ['Yeni rozet: {0}', 'New badge: {0}'], rec_day: ['Rekor gün! Ciro {0} (önceki {1})', 'Record day! Revenue {0} (was {1})'],
   runs_btn: ['Son koşular', 'Recent runs'], runs_title: ['Son koşular', 'Recent runs'], runs_none: ['Henüz bitirilmiş bir oyun yok. İlk oyunun bittiğinde burada görünür.', 'No finished game yet. Your first one will show up here.'],
   runs_date: ['Tarih', 'Date'], runs_res: ['Sonuç', 'Result'], runs_day: ['Gün', 'Day'], runs_cash: ['Kasa', 'Till'], runs_rep: ['İtibar', 'Rep.'],
   runs_won: ['Zafer', 'Victory'], runs_bankrupt: ['İflas', 'Bankrupt'], runs_time: ['Süre doldu', 'Time up'], runs_daily: ['günlük', 'daily'],
@@ -4487,9 +4497,9 @@ function showBest() {
   const b = store.get(KEY.best);
   $('tBest').textContent = !b ? t('best_none') : b.won ? t('best_win', b.day, money(b.lira)) : t('best_run', b.day, money(b.lira));
 }
-const GAME_VER = '2.2';
+const GAME_VER = '2.3';
 function metaTexts() {
-  $('bNews').textContent = t('ver_label', GAME_VER, t('ver_date')) + ' · ' + t('news_btn'); $('bRuns').textContent = t('runs_btn'); $('bOther').textContent = t('other_btn');
+  $('bNews').textContent = t('ver_label', GAME_VER, t('ver_date')) + ' · ' + t('news_btn'); $('bRuns').textContent = t('runs_btn'); $('bBook').textContent = t('book_btn'); $('bOther').textContent = t('other_btn');
   if (window.Arena && Arena.portal && Arena.portal.name !== 'none') $('bOther').classList.add('hidden'); // portals forbid cross-promotion
   $('inClose').textContent = t('close'); if (open$('infoM')) renderInfo(ui.infoKind);
 }
@@ -4501,6 +4511,15 @@ function renderInfo(kind) {
     $('inBody').innerHTML = '<p class="ver">' + t('news_ver', GAME_VER, t('ver_date')) + '</p><ul>' + [1, 2, 3, 4].map(i => '<li>' + t('news_' + i) + '</li>').join('') + '</ul>';
     return;
   }
+  if (kind === 'book') {
+    $('inTitle').textContent = t('book_title');
+    const c = careerGet(), st = (v, k) => '<div class="stat"><div class="v">' + esc(num(v)) + '</div><div class="k">' + t(k) + '</div></div>';
+    let h = '<div class="statgrid">' + st(c.runs, 'bk_runs') + st(c.wins, 'bk_wins') + st(c.days, 'bk_days') + st(c.sold, 'bk_sold') + st(c.gold, 'bk_gold') + st(c.contracts, 'bk_contracts') + '</div>';
+    h += '<p class="sub">' + ((c.days || c.bestRev) ? t('bk_bestrev', esc(money(c.bestRev))) : t('bk_none')) + '</p><p class="ver">' + t('bk_ach') + ' · ' + ACH.filter(id => c.ach[id]).length + '/' + ACH.length + '</p><ul style="list-style:none;padding-left:0">';
+    h += ACH.map(id => { const on = !!c.ach[id]; return '<li' + (on ? '' : ' style="opacity:.6"') + '><b>' + (on ? '★ ' : '☆ ') + t('ach_' + id) + '</b><br><span class="muted">' + t('ach_' + id + '_d') + '</span></li>'; }).join('') + '</ul>';
+    $('inBody').innerHTML = h;
+    return;
+  }
   $('inTitle').textContent = t('runs_title');
   const runs = store.get(KEY.runs, []), list = Array.isArray(runs) ? runs : [];
   if (!list.length) { $('inBody').innerHTML = '<p class="sub">' + t('runs_none') + '</p>'; return; }
@@ -4510,13 +4529,46 @@ function renderInfo(kind) {
   $('inBody').innerHTML = '<p class="sub">' + t('runs_sum', list.length, list.filter(r => r.res === 'won').length) + '</p><table><thead><tr><th>' + t('runs_date') + '</th><th>' + t('runs_res') + '</th><th>' + t('runs_day') + '</th><th>' + t('runs_cash') + '</th><th>' + t('runs_rep') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
 }
 function openInfo(kind) { renderInfo(kind); show$('infoM'); focusFirst('infoM'); }
-function closeInfo() { show$('infoM', false); const b = $(ui.infoKind === 'news' ? 'bNews' : 'bRuns'); if (b && open$('title')) try { b.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+function closeInfo() { show$('infoM', false); const b = $(ui.infoKind === 'news' ? 'bNews' : ui.infoKind === 'book' ? 'bBook' : 'bRuns'); if (b && open$('title')) try { b.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
 function recordRun(res) {
   if (FLAGS.auto || (window.Arena && Arena.quiet)) return;
   const old = store.get(KEY.runs, []), list = Array.isArray(old) ? old : [];
   list.unshift({ t: Date.now(), res, day: S.day, lira: Math.round(S.lira), rep: +S.rep.toFixed(1), daily: !!S.daily });
   store.set(KEY.runs, list.slice(0, 10));
 }
+// ---------- ledger: lifetime totals + badges (UI layer only; reads the day summary, never touches the simulation) ----------
+const ACH = ['gold1', 'gold25', 'sold1000', 'contract5', 'clean', 'win'];
+let careerNote = null;   // what the last finished day unlocked; shown on that day's summary card
+function careerGet() {
+  const o = store.get(KEY.career), c = (o && typeof o === 'object') ? o : {};
+  const n = k => (typeof c[k] === 'number' && isFinite(c[k]) && c[k] >= 0) ? c[k] : 0;
+  return { runs: n('runs'), wins: n('wins'), days: n('days'), sold: n('sold'), gold: n('gold'), contracts: n('contracts'), bestRev: n('bestRev'), ach: (c.ach && typeof c.ach === 'object' && !Array.isArray(c.ach)) ? c.ach : {} };
+}
+function careerUnlock(c, id, ok, got) { if (ok && !c.ach[id]) { c.ach[id] = Date.now(); got.push(id); } }
+function careerAnnounce(got) { for (const id of got) toast(t('ach_got', t('ach_' + id)), 'good', 'star'); if (got.length) { SFX.goldCue(); buzz([25, 40, 25]); } }
+function careerDay(L) {
+  careerNote = null;
+  if (isQuiet()) return;
+  const c = careerGet(), prev = c.bestRev, got = [];
+  c.days++; c.sold += L.sold || 0; c.gold += L.gold || 0; c.contracts += L.done || 0;
+  const rev = Math.round((L.rev || 0) + (L.contractRev || 0)), rec = prev > 0 && rev > prev;
+  if (rev > prev) c.bestRev = rev;
+  careerUnlock(c, 'gold1', c.gold >= 1, got); careerUnlock(c, 'gold25', c.gold >= 25, got); careerUnlock(c, 'sold1000', c.sold >= 1000, got);
+  careerUnlock(c, 'contract5', c.contracts >= 5, got); careerUnlock(c, 'clean', !L.burnt && !L.missed && L.sold >= 30, got);
+  store.set(KEY.career, c);
+  careerNote = { s: S, day: L.day, rec, prev, rev, got };
+  careerAnnounce(got);
+}
+function careerRun(res) {
+  if (isQuiet()) return [];
+  const c = careerGet(), got = [];
+  c.runs++; if (res === 'won') c.wins++;
+  careerUnlock(c, 'win', res === 'won', got);
+  store.set(KEY.career, c); careerAnnounce(got);
+  return got;
+}
+// haptics: navigator.vibrate is already gated by the arena-kit "Vibration" setting; reduced motion also silences it here
+function buzz(p) { if (RM || ui.quiet || isQuiet() || (window.Arena && Arena.settings && Arena.settings.vibration === false)) return; try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* unsupported */ } }
 function recordBest(res) {
   if (isQuiet()) return false;
   const b = store.get(KEY.best); let rec = false, nb = b;
@@ -5017,12 +5069,18 @@ function showSummary(L) {
   h += '<div class="statgrid"><div class="stat"><div class="v">' + num(L.sold) + '</div><div class="k">' + t('sum_sold') + '</div></div><div class="stat"><div class="v">' + num(L.missed) + '</div><div class="k">' + t('sum_missed') + '</div></div><div class="stat"><div class="v">' + num(L.burnt) + '</div><div class="k">' + t('sum_burnt') + '</div></div><div class="stat"><div class="v">' + num(L.wasted) + '</div><div class="k">' + t('sum_wasted') + '</div></div><div class="stat"><div class="v">' + num(L.gold || 0) + '</div><div class="k">' + t('sum_gold') + '</div></div></div>';
   if (pqT) h += '<div class="sub" style="margin:-4px 0 8px">' + ic('dough') + ' ' + t('sum_quality', Math.round(pq[1] / pqT * 100), num(pq[0]), num(pq[2])) + '</div>';
   h += '<div class="row sp"><span>' + t('sum_rep') + ' ' + starsHtml(L.rep) + ' <b class="' + (L.dRep >= 0 ? 'dn' : 'up') + '">' + (L.dRep >= 0 ? '+' : '') + L.dRep.toFixed(2) + '</b></span><span>' + t('sum_cash') + ' <b>' + money(L.lira) + '</b></span></div>';
+  if (careerNote && careerNote.s === S && careerNote.day === L.day) {
+    if (careerNote.rec) h += '<p class="newrec">' + ic('star') + ' ' + t('rec_day', esc(money(careerNote.rev)), esc(money(careerNote.prev))) + '</p>';
+    if (careerNote.got.length) h += '<p class="newrec">' + ic('star') + ' ' + careerNote.got.map(id => esc(t('ach_got', t('ach_' + id)))).join(' · ') + '</p>';
+  }
   h += '<p class="sub">' + tips.map(x => ic('info') + ' ' + x).join('<br>') + '</p>';
   h += '<div class="menu"><button class="btn primary" data-act="nextday" data-k="nextday">' + ic('play') + t('next_day') + '</button></div>';
   $('suBody').innerHTML = h; show$('summary'); focusFirst('summary');
 }
 function showEnd(res) {
   const daily = !!S.daily, rec = daily ? false : recordBest(res); recordRun(res);
+  const dayNote = careerNote && careerNote.s === S && careerNote.day === S.day ? careerNote : null;
+  const endGot = [...(dayNote ? dayNote.got : []), ...careerRun(res)];
   let dailyLine = '';
   if (daily && window.Arena && !S.dailyDone) {
     const d = Arena.daily(); S.dailyDone = true;
@@ -5034,7 +5092,9 @@ function showEnd(res) {
   const title = res === 'won' ? t('win_title') : res === 'bankrupt' ? t('lose_title') : t('time_title');
   const text = res === 'won' ? t('win_text', S.day, money(S.lira), S.rep.toFixed(1)) : res === 'bankrupt' ? t('lose_text') : t('time_text', S.day, money(S.lira), S.rep.toFixed(1));
   const fig = res === 'won' ? img3('poz-simitci') + img3('tabla', 'simit') + img3('poz-turist') : res === 'bankrupt' ? img3('poz-aglayan') + img3('un', 'simit') : img3('poz-hayal') + img3('urun-simit', 'simit');   // cila: sad poses on the lost cards
-  let h = '<div style="text-align:center"><div class="endfig">' + fig + '</div><h1>' + title + '</h1><p class="sub">' + text + '</p>' + (rec ? '<p class="newrec">' + ic('star') + ' ' + t('new_record') + '</p>' : '') + '</div>';
+  let h = '<div style="text-align:center"><div class="endfig">' + fig + '</div><h1>' + title + '</h1><p class="sub">' + text + '</p>' + (rec ? '<p class="newrec">' + ic('star') + ' ' + t('new_record') + '</p>' : '')
+    + (dayNote && dayNote.rec ? '<p class="newrec">' + ic('star') + ' ' + t('rec_day', esc(money(dayNote.rev)), esc(money(dayNote.prev))) + '</p>' : '')
+    + (endGot.length ? '<p class="newrec">' + ic('star') + ' ' + endGot.map(id => esc(t('ach_got', t('ach_' + id)))).join(' · ') + '</p>' : '') + '</div>';
   h += '<div class="statgrid"><div class="stat"><div class="v">' + S.day + '</div><div class="k">' + t('days_played') + '</div></div><div class="stat"><div class="v">' + money(S.lira) + '</div><div class="k">' + t('lira') + '</div></div><div class="stat"><div class="v">' + S.rep.toFixed(1) + '</div><div class="k">' + t('stars') + '</div></div></div>';
   if (dailyLine) h += '<p class="sub" style="text-align:center" id="enDaily">' + dailyLine + '</p>';
   const others = window.Arena ? Arena.games.filter(g => g !== 'simit-firini') : [];
@@ -5049,6 +5109,7 @@ function showEnd(res) {
 function onDayEnd(L) {
   if (ui.quiet) return;
   if (FLAGS.auto && S.phase === 'summary') return;
+  careerDay(L);
   S.phase === 'ended' ? showEnd(S.result) : showSummary(L);
   if (window.Arena && Arena.complete) Arena.complete({ mount: $(S.phase === 'ended' ? 'enBody' : 'suBody') });   // arena-kit v1.1: simit-firini/complete + one-tap 👍/👎 (nothing on ?auto)
 }
@@ -5176,7 +5237,7 @@ listeners.push((type, d) => {
     case 'burnt': {
       triggerBurnAlarm(6000);
       toast(t('tst_burnt'), 'bad', 'sad'); sadBubble();
-      SFX.burn();
+      SFX.burn(); buzz([60, 40, 60]);
       break;
     }
     case 'ovenunattended': {
@@ -5186,13 +5247,13 @@ listeners.push((type, d) => {
       break;
     }
     case 'gold': {
-      if (ui.quiet) return; toast(t('tst_gold', d.n), 'good', 'flame'); SFX.goldPull();
+      if (ui.quiet) return; toast(t('tst_gold', d.n), 'good', 'flame'); SFX.goldPull(); buzz(30);
       if (!RM) { const z0 = d.oi === 0 ? -0.6 : 3.0; for (let i = 0; i < 14; i++) world.sparks.emit(-6.95, FLOOR_Y + 1.4 + rr() * 0.6, z0 + (rr() - 0.5) * 1.6, 1.2 + rr() * 1.2, 0.8 + rr() * 1.4, (rr() - 0.5) * 1.2, 1.1); }
       break;
     }
     case 'delivery': toast(t('tst_delivery', d.qty, t('i_' + d.k)), 'info', 'van'); if (!ui.quiet) { startVan(); SFX.van(); } break;
-    case 'contractok': toast(t('tst_cok', money(d.pay)), 'good', 'check'); SFX.good(); break;
-    case 'contractfail': toast(t('tst_cfail', money(d.fine)), 'bad', 'sad'); SFX.bad(); break;
+    case 'contractok': toast(t('tst_cok', money(d.pay)), 'good', 'check'); SFX.good(); buzz([20, 40, 20]); break;
+    case 'contractfail': toast(t('tst_cfail', money(d.fine)), 'bad', 'sad'); SFX.bad(); buzz(80); break;
     case 'skill': { const w = S.workers.find(x => x.id === d.id); if (w) toast(t('tst_skill', w.name), 'good', 'star'); break; }
     case 'dayend': onDayEnd(d); break;
   }
@@ -5266,7 +5327,7 @@ document.addEventListener('change', e => { const t0 = e.target; if (t0.dataset &
 function toggleMusic() { settings.musicOn = !settings.musicOn; saveSettings(); audioInit(); audioResume(); if (settings.musicOn) musicStart(); else musicStop(); audioApply(); hudUpdate(true); toast(settings.musicOn ? t('mus_on') : t('mus_off'), 'info', 'music'); }
 function toggleSfx() { settings.sfxOn = !settings.sfxOn; saveSettings(); audioInit(); audioResume(); audioApply(); hudUpdate(true); toast(settings.sfxOn ? t('sfx_on') : t('sfx_off'), 'info', 'speaker'); if (settings.sfxOn) SFX.click(); }
 $('bMusic').addEventListener('click', toggleMusic); $('bSfx').addEventListener('click', toggleSfx); $('bLang').addEventListener('click', () => setLang(settings.lang === 'tr' ? 'en' : 'tr'));
-$('bNews').addEventListener('click', () => openInfo('news')); $('bRuns').addEventListener('click', () => openInfo('runs')); $('inClose').addEventListener('click', closeInfo);
+$('bNews').addEventListener('click', () => openInfo('news')); $('bRuns').addEventListener('click', () => openInfo('runs')); $('bBook').addEventListener('click', () => openInfo('book')); $('inClose').addEventListener('click', closeInfo);
 $('infoM').addEventListener('click', e => { if (e.target === $('infoM')) closeInfo(); });
 $('cfCancel').addEventListener('click', () => { SFX.click(); closeConfirm(); });
 $('cfOk').addEventListener('click', () => { const cb = confirmCb; SFX.click(); closeConfirm(); if (cb) cb(); });

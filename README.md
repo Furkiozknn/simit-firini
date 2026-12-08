@@ -127,6 +127,12 @@
 
 <p align="center"><img src="docs/phone.png" width="300" alt="Simit Fırını on a phone"><br><sub>On a phone</sub></p>
 
+## What's new in v2.3 (December 2026)
+
+- **Bakery ledger:** a new "Ledger" link on the title screen shows lifetime totals (finished games, victories, days worked, pieces sold, golden pulls, contracts, best day revenue) and six badges. Saved on this device under `arena.simitfirini.career`; `?auto`, `?nosave` and `?demo` runs never write to it.
+- **Record day and badge notices:** the end-of-day summary flags a new best day revenue and any newly earned badge (also as a toast).
+- **Haptics:** short vibration pulses on golden pulls, burnt trays and contract results. They follow the Accessibility "Vibration" switch and stay off with "Reduce motion".
+
 ## What's new in v2.2 (December 2026)
 
 - **Mobile Day Plan & touch:** Supply and Street tables switch to stacked cards on narrow phone screens; tapping scaled 3D chibi workers is more reliable, and only valid stations/street spots highlight as drop targets.

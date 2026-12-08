@@ -1,5 +1,14 @@
 # Değişiklik günlüğü
 
+## v2.3 · Aralık 2026
+
+Yeni
+- **Fırın defteri:** ana ekrandaki "Defter" bağlantısı toplam istatistikleri (biten oyun, zafer, çalışılan gün, satılan parça, altın pişirme, sözleşme, rekor gün cirosu) ve altı rozeti gösterir. Kayıt `arena.simitfirini.career` anahtarında tutulur; `?auto`, `?nosave` ve `?demo` koşuları buraya yazmaz.
+- **Rekor gün ve rozet bildirimi:** gün sonu özeti yeni rekor gün cirosunu ve yeni kazanılan rozetleri gösterir; rozet kazanınca bildirim ve kısa bir zil sesi çıkar.
+- **Titreşim geri bildirimi:** altın pişirme, yanık ve sözleşme sonuçlarında kısa titreşim. Erişilebilirlik "Titreşim" anahtarına uyar, "Hareketi azalt" açıkken çalışmaz.
+
+Değişmeyenler: oyun dengesi, puanlama, simülasyon ve mevcut `arena.simitfirini.*` anahtarları. Eski kayıtlarla devam çalışır.
+
 ## v2.2 · Aralık 2026
 
 Yeni ve iyileştirmeler
