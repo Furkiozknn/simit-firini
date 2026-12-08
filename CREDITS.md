@@ -1,11 +1,11 @@
 # Credits
 
-All models, textures and audio are generated at runtime in code. The only asset files are the font subsets below.
+The cut-away bakery geometry, procedural fallback characters/textures, music, and sound effects are generated at runtime in code. Additional 3D chibi sprites, clay surface textures (`assets/3d/`), and font subsets (`assets/fonts/`) are listed below.
 
 - Three.js r170 (MIT), loaded from jsDelivr.
 - Font Patrick Hand by Patrick Wagesreiter (SIL Open Font License 1.1), from Google Fonts. The latin and latin-ext
-  woff2 subsets are self-hosted in `assets/fonts/` (chalkboard headings and the in-world signs). Body text uses the
-  system font stack.
+  woff2 subsets are self-hosted in `assets/fonts/` (chalkboard accents and in-world signs).
+- Fonts Playfair Display and Plus Jakarta Sans (SIL Open Font License 1.1), loaded from Google Fonts with local serif/system fallbacks for headings and UI text.
 
 ## 3D chibi style (stil-3d, 24.11.2026)
 

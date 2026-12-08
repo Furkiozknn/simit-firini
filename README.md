@@ -104,7 +104,7 @@
 | `?lang=en` / `?lang=tr` | Start language |
 | `?seed=N` | Fixed game seed |
 | `?speed=N` | Game speed |
-| `?noassets` | Accepted for the arena convention; the game uses no asset files anyway |
+| `?noassets` | Skips `assets/3d/*.webp` sprites and clay textures, falling back to procedural 3D meshes |
 
 `window.simitfirini` exposes the live state.
 
@@ -127,11 +127,17 @@
 
 <p align="center"><img src="docs/phone.png" width="300" alt="Simit Fırını on a phone"><br><sub>On a phone</sub></p>
 
-## What's new in v2.1 (November 2026)
+## What's new in v2.3 (December 2026)
 
-- **Recent runs:** every finished game (day, till, reputation, victory / bankrupt / time up) is kept on the device, last 10; open it from the title screen. Stored under `arena.simitfirini.runs`; existing keys are untouched.
-- **Version tag and What's new:** the title screen shows `v2.1 · Kasım 2026`; tap it to read the changes. There is also an "Other games" link to <https://furkiozknn.github.io/> (hidden inside game portals).
-- **Phone title screen:** compact layout, so Settings and Language show without scrolling.
+- **Bakery ledger:** a new "Ledger" link on the title screen shows lifetime totals (finished games, victories, days worked, pieces sold, golden pulls, contracts, best day revenue) and six badges. Saved on this device under `arena.simitfirini.career`; `?auto`, `?nosave` and `?demo` runs never write to it.
+- **Record day and badge notices:** the end-of-day summary flags a new best day revenue and any newly earned badge (also as a toast).
+- **Haptics:** short vibration pulses on golden pulls, burnt trays and contract results. They follow the Accessibility "Vibration" switch and stay off with "Reduce motion".
+
+## What's new in v2.2 (December 2026)
+
+- **Mobile Day Plan & touch:** Supply and Street tables switch to stacked cards on narrow phone screens; tapping scaled 3D chibi workers is more reliable, and only valid stations/street spots highlight as drop targets.
+- **Accessibility & dialogs:** The Accessibility text-size slider now scales the game UI; restarting uses an in-theme chalkboard confirmation dialog instead of browser `confirm()`.
+- **Audio, stability & performance:** Fixed street-chatter LFO gain and muted music timer; added WebGL context-loss recovery; Low quality disables full-screen blur/grain; `?auto`/`?nosave` runs no longer overwrite player saves; removed unused SRI-less `RoomEnvironment.js` import.
 - Full list in [CHANGELOG.md](CHANGELOG.md).
 
 ## Redesign & Performance
@@ -166,7 +172,7 @@ Tests: `node tools/smoke.mjs` (page loads, 0 errors, SRI), `node tools/gate.mjs`
 
 ## Made with Claude Code
 
-Built by **Claude Sonnet 5.5** with Claude Code from one prompt: [prompts/simit-firini.md](prompts/simit-firini.md). Everything is generated in code: the cut-away bakery, the street, the workers and customers, the textures, the music, and the sound effects. No third-party asset files are used; Three.js is loaded from jsDelivr under its MIT licence, and Patrick Hand font subsets are self-hosted under OFL 1.1, see [CREDITS.md](CREDITS.md).
+Built by **Claude Sonnet 5.5** with Claude Code from one prompt: [prompts/simit-firini.md](prompts/simit-firini.md). The cut-away bakery, street geometry, music, and sound effects are generated in code, enhanced with 3D chibi character/prop sprites and clay surface textures in `assets/3d/` (procedural fallback via `?noassets` / `?nostil`). Three.js is loaded from jsDelivr under its MIT licence, Patrick Hand subsets are self-hosted under OFL 1.1, and Playfair Display / Plus Jakarta Sans load from Google Fonts with local fallbacks; see [CREDITS.md](CREDITS.md).
 
 <details>
 <summary><b>Technical notes</b></summary>
@@ -174,7 +180,7 @@ Built by **Claude Sonnet 5.5** with Claude Code from one prompt: [prompts/simit-
 - **Simulation & economy (`DATA` table):** All recipes, prices, demand curves, and upgrade costs are contained in the `DATA` table inside `index.html`. A sensible bot wins in roughly 9 of 12 seeds (between day 16 and 20); a careless one goes bankrupt around day 7.
 - **Rendering:** Three.js r170 with warm directional lighting, soft shadows, painted palettes, cobblestone street, tiled floor, wood-fired oven glow with flicker, steam, and flour dust motes.
 - **Audio (Web Audio API):** Synthesized sound effects including oven crackle, dough slaps, simitçi calls, street chatter, rain, and a cheerful clarinet-and-darbuka music loop.
-- **Typography:** Self-hosted Patrick Hand woff2 font subsets in `assets/fonts/` for chalkboard menus and in-world signs; system font stack for body text.
+- **Typography:** Self-hosted Patrick Hand woff2 font subsets in `assets/fonts/` for chalkboard accents and in-world signs; Playfair Display and Plus Jakarta Sans from Google Fonts (with serif/system fallbacks) for headings and UI data.
 
 </details>
 
