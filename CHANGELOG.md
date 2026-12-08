@@ -1,5 +1,25 @@
 # Değişiklik günlüğü
 
+## v2.2 · Aralık 2026
+
+Yeni ve iyileştirmeler
+- **Telefonda Gün Planı:** Tedarik ve Sokak tabloları dar ekranlarda (≤520 px) kart düzenine geçerek yatay taşmayı önler; chibi çalışanlara dokunarak seçim ölçekli gövde yüksekliğine göre iyileştirildi.
+- **Erişilebilirlik yazı boyutu:** Erişilebilirlik penceresindeki yazı boyutu ayarı (`--arena-text-scale`) artık oyun arayüzüne (menüler, paneller, tablolar, bildirimler ve eğitim kartı) uygulanır.
+- **Kara tahta onay penceresi:** Yeniden başlama onayı yerleşik tarayıcı `confirm()` diyaloğu yerine oyun temasına uygun özel kara tahta penceresiyle (`Esc` ile kapatılabilir) açılır.
+- **WebGL bağlam kurtarma ve düşük kalite iyileştirmesi:** Grafik bağlamı kesildiğinde oyun güvenle duraklatılıp bağlam geri geldiğinde yenilenir; Düşük kalite seçildiğinde tam ekran bulanıklık (`#dof`) ve gren katmanı kapatılır.
+
+Düzeltme
+- **Kâğıt panel ve açılır menü kontrastı:** Tanımsız `--paper-ink`, `--paper-dim` ve `--paper-mute` CSS değişkenleri tanımlandı; açılır liste seçenekleri okunur hâle getirildi.
+- **Ses ve müzik zamanlayıcısı:** Sokak uğultusu LFO kazancı düzeltildi, müzik kapalıyken zamanlayıcı artık durur (`musicStop`), uzun sekme gecikmelerinde nota patlaması önlendi ve duraklatma ekranı açıkken sekme dönüşünde ses erken başlamaz.
+- **Atama ve akış hataları:** İşçiyi Dükkân'a bırakınca bildirim artık doğru biçimde "Boşta" gösterir; işçi seçiliyken atanabilir olmayan Dükkân ve Raflar yeşil hedef olarak vurgulanmaz; sözleşme kabulünde çift ses efekti kaldırıldı; gün sonu (`summary`) kaydından devamda ertesi gün planı otomatik açılır.
+- **Kayıt, portal ve güvenlik:** `?auto`/`?nosave`/`?demo` koşuları artık oyuncunun kayıt/en iyi skor verisini ezmez; eğitim durumu yalnızca ad-alanlı `arena.simitfirini.tutDone` anahtarına yazılır; bitiş kartındaki "Başka oyun" bağlantısı oyun portallarında gizlenir; çalışan adları HTML çıktısında kaçırılır.
+- **Performans ve SRI:** 3B chibi katmanı etkinken gizli prosedürel kalabalık güncellenmez, boş parçacık sistemleri GPU'ya tampon yüklemez, SRI hash'i olmayan `RoomEnvironment.js` dinamik yüklemesi kapatıldı (`ortam: 0`), `?noassets` artık 3B stil dokularını da atlar.
+
+Teknik
+- `project-meta.json` sürümü 2.2.0; `tests` ve `docs.changelog` alanları güncellendi.
+
+Değişmeyenler: oyun dengesi, kurallar, dosya yolları ve mevcut `arena.simitfirini.*` kayıt anahtarları. Eski kayıtlarla devam çalışır.
+
 ## v2.1 · Kasım 2026
 
 Yeni

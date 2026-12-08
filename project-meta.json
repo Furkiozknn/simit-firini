@@ -15,7 +15,7 @@
     "Three.js r170",
     "Web Audio API"
   ],
-  "version": "2.1.0",
+  "version": "2.2.0",
   "license": "MIT",
   "topics": [
     "browser-game",
@@ -51,14 +51,18 @@
       "docs/gameplay.mp4"
     ]
   },
-  "tests": null,
+  "tests": [
+    "tools/smoke.mjs",
+    "tools/gate.mjs",
+    "tools/duman.mjs"
+  ],
   "ci": {
     "workflows": ["smoke.yml"],
     "badge": null
   },
   "docs": {
     "readme": "README.md",
-    "changelog": null,
+    "changelog": "CHANGELOG.md",
     "version_history": null,
     "roadmap": null,
     "security": null,
