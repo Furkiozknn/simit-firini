@@ -434,6 +434,11 @@ select.sel option { background: var(--paper-bg); color: var(--paper-ink); }
 }
 .lbl .pip.warn { background: #FFD27A; box-shadow: 0 0 6px #FFD27A; }
 .lbl .pip.bad { background: #FF6B4A; box-shadow: 0 0 8px #FF6B4A; }
+/* v2.4: durum rengin yanında şekille de ayrışır (renk körlüğü): yuvarlak = iyi, baklava = dikkat, üçgen = sorun */
+.lbl .pip.warn { border-radius: 1px; transform: rotate(45deg) scale(.85); }
+.lbl .pip.bad { border-radius: 0; width: 11px; height: 10px; box-shadow: none; border: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: drop-shadow(0 0 3px #FF6B4A); }
+.lbl-badge.miss { background: rgba(255, 107, 74, 0.2); border-color: rgba(255, 107, 74, 0.6); color: #FFB09C; }
 /* altın pişme: the oven label and the peel button glow while bread is in its golden moment */
 .lbl.gold {
   background: linear-gradient(180deg, #8A5A10 0%, #4A2E06 100%);
@@ -3853,8 +3858,9 @@ function spawnFloatingMoney(spot, amount, whoId) {
   setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 1300);
 }
 const SPOT_ICON = { shop: 'shop', pier: 'ferry', school: 'school', park: 'park', office: 'office', tea: 'tea' };
+const missLive = { d: null, m: {} };
 function labelText(l) {
-  const { kind, id } = l.d; let pip = 'good', txt = '', icon = '', sub = '';
+  const { kind, id } = l.d; let pip = 'good', txt = '', icon = '', sub = '', miss = 0;
   if (kind === 'station') {
     const sn = id === 'oven' ? S.oven : S.stn[id], n = workersAt('station', id).length;
     icon = id === 'oven' ? 'oven' : 'dough'; txt = t('st_' + id);
@@ -3878,9 +3884,18 @@ function labelText(l) {
   } else {
     icon = SPOT_ICON[id]; txt = t('sp_' + id);
     if (id !== 'shop') { const n = sellersAt(id).length; sub = n > 0 ? n : '0'; pip = n ? 'good' : 'warn'; }
+    // v2.4 canlı uyarı: yalnızca okur (bySpot[id].missed); son ~12 sn içinde müşteri kaçtıysa işaret "sorun" olur
+    const dd = S.phase === 'day' && S.st && S.st.day, bs = dd && dd.bySpot && dd.bySpot[id];
+    if (bs) {
+      if (missLive.d !== dd) { missLive.d = dd; missLive.m = {}; }
+      const now = performance.now(); let r = missLive.m[id];
+      if (!r) r = missLive.m[id] = { n: bs.missed, t: -1e9 };
+      if (bs.missed > r.n) { r.n = bs.missed; r.t = now; }
+      if (bs.missed > 0) { miss = bs.missed; if (now - r.t < 12000) pip = 'bad'; }
+    }
   }
-  const badge = sub ? '<span class="lbl-badge">' + sub + '</span>' : '';
-  return { html: ic(icon) + '<span class="lbl-txt">' + txt + '</span>' + badge + '<i class="pip ' + pip + '"></i>', key: icon + txt + sub + pip };
+  const badge = (sub ? '<span class="lbl-badge">' + sub + '</span>' : '') + (miss ? '<span class="lbl-badge miss" title="' + t('missed') + '">✗' + miss + '</span>' : '');
+  return { html: ic(icon) + '<span class="lbl-txt">' + txt + '</span>' + badge + '<i class="pip ' + pip + '"></i>', key: icon + txt + sub + pip + '|' + miss };
 }
 const _v = new THREE.Vector3();
 const workerLabels = new Map();
@@ -4273,9 +4288,9 @@ addTX({
   daily_res: ['Günün Meydan Okuması {0}: seri {1} gün · en iyi {2}', 'Daily challenge {0}: streak {1} · best {2}'], daily_old: ['Bu meydan okuma {0} gününündü; seri bugüne sayılmadı.', 'This challenge was for {0}; the streak was not counted for today.'],
   ver_label: ['v{0} · {1}', 'v{0} · {1}'], ver_date: ['Aralık 2026', 'December 2026'], news_btn: ['Yenilikler', "What's new"], news_title: ['Yenilikler', "What's new"],
   news_ver: ['Sürüm {0} · {1}', 'Version {0} · {1}'],
-  news_1: ['Fırın defteri: ana ekrandaki Defter bağlantısı toplam istatistiklerini ve altı rozetini gösterir.', 'Bakery ledger: the Ledger link on the title screen shows your lifetime totals and six badges.'],
-  news_2: ['Rekor gün: gün sonu özeti yeni rekor cirosunu ve yeni kazandığın rozetleri gösterir.', 'Record day: the end-of-day summary flags a new best revenue and any badge you just earned.'],
-  news_3: ['Titreşim: altın pişirme, yanık ve sözleşme sonuçlarında kısa titreşim (Erişilebilirlik ayarlarına uyar).', 'Haptics: short vibration on golden pulls, burnt trays and contract results (follows the Accessibility settings).'],
+  news_1: ['Canlı uyarı: sokak noktası etiketinde ✗ sayacı müşteri kaçan yeri gösterir; son anlarda kaçtıysa işaret üçgene döner.', 'Live warning: a ✗ counter on street-spot labels shows where buyers are lost; the marker turns into a triangle on recent losses.'],
+  news_2: ['Renk dışı işaretler: etiketlerdeki durum noktası yuvarlak (iyi), baklava (dikkat), üçgen (sorun) şekliyle de ayrışır.', 'Shape cues: label status markers differ by shape too: circle (good), diamond (watch), triangle (problem).'],
+  news_3: ['İlk gün: eğitimden sonra tek cümlelik yönlendirme ve ilk gün sonunda tek odaklı ipucu.', 'First day: a one-line nudge after the tutorial and a single-focus tip at the end of day one.'],
   news_4: ['Oyun dengesi, puanlama ve eski kayıtlar değişmedi.', 'Game balance, scoring and your existing saves are unchanged.'],
   book_btn: ['Defter', 'Ledger'], book_title: ['Fırın defteri', 'Bakery ledger'], bk_runs: ['Biten oyun', 'Finished games'], bk_wins: ['Zafer', 'Victories'], bk_days: ['Çalışılan gün', 'Days worked'],
   bk_sold: ['Satılan parça', 'Pieces sold'], bk_gold: ['Altın pişirme', 'Golden pulls'], bk_contracts: ['Sözleşme', 'Contracts'],
@@ -4410,6 +4425,8 @@ addTX({
   tut_step5_t: ['5. Görev Atama (Fırın)', '5. Assign Worker (Oven)'],
   tut_step5_d: ['Çırağını fırına atayarak pişen simitlerin yanmasını önle ve tepsileri vaktinde çıkar!', 'Assign your worker to the oven to pull hot simit on time and prevent burning!'],
   tut_finished: ['Eğitim tamamlandı! İyi çalışmalar usta.', 'Tutorial completed! Happy baking, master.'],
+  tut_next: ['Şimdi dene: işçiyi sürükle, sokak noktalarındaki ✗ işaretine bak; müşteri kaçan yere simitçi gönder.', 'Try this: drag a worker over; watch the ✗ mark on street spots and send a seller where buyers are lost.'],
+  tip_first: ['İlk gün bitti. Yarın tek şeye odaklan: kaçan müşteri çoksa raf hedefini artır, simit artıyorsa düşür.', 'Day one done. Tomorrow focus on one thing: raise the shelf target if buyers were lost, lower it if bread went stale.'],
 });
 
 // =============================================================================================
@@ -4497,7 +4514,7 @@ function showBest() {
   const b = store.get(KEY.best);
   $('tBest').textContent = !b ? t('best_none') : b.won ? t('best_win', b.day, money(b.lira)) : t('best_run', b.day, money(b.lira));
 }
-const GAME_VER = '2.3';
+const GAME_VER = '2.4';
 function metaTexts() {
   $('bNews').textContent = t('ver_label', GAME_VER, t('ver_date')) + ' · ' + t('news_btn'); $('bRuns').textContent = t('runs_btn'); $('bBook').textContent = t('book_btn'); $('bOther').textContent = t('other_btn');
   if (window.Arena && Arena.portal && Arena.portal.name !== 'none') $('bOther').classList.add('hidden'); // portals forbid cross-promotion
@@ -4929,6 +4946,7 @@ function tutDismiss(markDone) {
 function tutComplete() {
   tutDismiss(true);
   toast(t('tut_finished'), 'good', 'check');
+  toast(t('tut_next'), 'info', 'info');
 }
 function getTutTarget(step) {
   if (step === 1) {
@@ -5055,12 +5073,13 @@ function initTutListeners() {
 
 // ---------- summary + end ----------
 function showSummary(L) {
-  const net = L.net, tips = [];
+  const net = L.net; let tips = [];
   const tot = L.served + L.missed;
   if (L.sat < 0.7 && L.missed > 8) tips.push(t('tip_miss')); if (L.burnt > 2) tips.push(t('tip_burn')); if (L.wasted > L.sold * 0.35 && L.wasted > 10) tips.push(t('tip_stale')); if (S.lira < 150) tips.push(t('tip_cash'));
   const pq = L.pq || [0, 0, 0], pqT = pq[0] + pq[1] + pq[2];
   if (pqT >= 10 && pq[2] / pqT > 0.15) tips.push(t('tip_over')); if (pqT >= 10 && pq[0] / pqT > 0.15) tips.push(t('tip_under'));
   if (!tips.length) tips.push(t('tip_ok'));
+  if (L.day === 1 && !S.daily) tips = tips.slice(0, 1).concat(t('tip_first')); // v2.4: ilk gün tek odak
   const row = (k, v, cls) => '<tr><td>' + k + '</td><td class="' + (cls || '') + '">' + v + '</td></tr>';
   // cila: a bad day shows the sad (worried when the oven burnt) simitçi, a good one the cheerful one
   const bad = (L.sat < 0.7 && L.missed > 8) || L.burnt > 2 || S.lira < 150 || net < 0;
