@@ -127,6 +127,12 @@
 
 <p align="center"><img src="docs/phone.png" width="300" alt="Simit Fırını on a phone"><br><sub>On a phone</sub></p>
 
+## What's new in v2.4 (December 2026)
+
+- **Live "buyers lost" warning:** street-spot labels show a ✗ counter for buyers lost that day; the marker turns into a triangle for ~12 s after a fresh loss. Display only; gameplay is unchanged.
+- **Shape cues beyond colour:** label status markers are circle (good), diamond (watch) or triangle (problem).
+- **Gentler first day:** a one-line nudge after the tutorial and a single-focus tip on the day-one summary.
+
 ## What's new in v2.3 (December 2026)
 
 - **Bakery ledger:** a new "Ledger" link on the title screen shows lifetime totals (finished games, victories, days worked, pieces sold, golden pulls, contracts, best day revenue) and six badges. Saved on this device under `arena.simitfirini.career`; `?auto`, `?nosave` and `?demo` runs never write to it.

@@ -1,5 +1,14 @@
 # Değişiklik günlüğü
 
+## v2.4 · Aralık 2026
+
+Yeni
+- **Canlı "müşteri kaçıyor" uyarısı:** sokak noktası etiketlerinde o gün kaçan müşteri için ✗ sayacı; yeni kayıptan sonra ~12 sn işaret üçgene döner. Yalnızca okur, simülasyon değişmez.
+- **Renk dışı durum işaretleri:** etiket noktaları yuvarlak (iyi), baklava (dikkat), üçgen (sorun) şekliyle de ayrışır.
+- **Yumuşak ilk gün:** eğitimden sonra tek cümlelik yönlendirme; ilk gün sonu özetinde tek odaklı ipucu.
+
+Değişmeyenler: oyun dengesi, puanlama, simülasyon ve kayıtlar (yeni kayıt anahtarı yok).
+
 ## v2.3 · Aralık 2026
 
 Yeni
